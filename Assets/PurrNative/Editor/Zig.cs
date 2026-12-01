@@ -31,7 +31,7 @@ namespace PurrNative.Editor
             }
         }
 
-        public static string BuildScript => Path.Combine(PackageRoot, "Native~", "build.zig");
+        public static string BuildScript => Path.Combine(PackageRoot, "Editor", "Toolchain", "build.zig");
 
         /// <summary>Holds purrnative.h; on the include path of every Zig build. IL2CPP gets it as a plugin asset.</summary>
         public static string IncludeDirectory => Path.Combine(PackageRoot, "Include");
@@ -40,7 +40,7 @@ namespace PurrNative.Editor
 
         static string _pinned;
 
-        public static string PinnedVersion => _pinned ??= File.ReadAllText(Path.Combine(PackageRoot, "Native~", "zig-version.txt")).Trim();
+        public static string PinnedVersion => _pinned ??= File.ReadAllText(Path.Combine(PackageRoot, "Editor", "Toolchain", "zig-version.txt")).Trim();
 
         public static string ExeName => System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(
             System.Runtime.InteropServices.OSPlatform.Windows) ? "zig.exe" : "zig";

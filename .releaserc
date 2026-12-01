@@ -8,7 +8,8 @@
     [
       "@semantic-release/changelog",
       {
-        "changelogFile": "Assets/PurrNative/CHANGELOG.md"
+        "changelogFile": "Assets/PurrNative/CHANGELOG.md",
+        "changelogTitle": "# Changelog"
       }
     ],
     [
@@ -39,7 +40,7 @@
       {
         "packageRoot": "Assets/PurrNative",
         "projectRoot": "./",
-        "output": "PurrNative_${nextRelease.version}.unitypackage"
+        "output": "PurrNative.unitypackage"
       }
     ],
     [
@@ -57,7 +58,8 @@
       {
         "assets": [
           {
-            "path": "PurrNative_${nextRelease.version}.unitypackage",
+            "path": "PurrNative.unitypackage",
+            "name": "PurrNative_${nextRelease.version}.unitypackage",
             "label": "PurrNative_${nextRelease.version}.unitypackage"
           }
         ]

@@ -91,7 +91,7 @@ Everything happens on its own. The menu is for forcing it:
   universal macOS dylib, all from any machine
 - **Install Zig**, **Set Zig Path...** (cancel to go back to the automatic one), **Auto Hot Reload**, **Status**
 
-Zig is pinned to the version in `Native~/zig-version.txt` and installed per user in
+Zig is pinned to the version in `Editor/Toolchain/zig-version.txt` and installed per user in
 `%LOCALAPPDATA%\PurrNative\zig` (Windows), `~/Library/Caches/PurrNative/zig` (macOS) or
 `~/.cache/PurrNative/zig` (Linux). The `PURRNATIVE_ZIG` environment variable overrides it.
 
