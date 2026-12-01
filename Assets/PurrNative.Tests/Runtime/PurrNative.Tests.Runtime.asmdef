@@ -1,0 +1,17 @@
+{
+    "name": "PurrNative.Tests.Runtime",
+    "rootNamespace": "PurrNative.Tests",
+    "references": [
+        "PurrNative",
+        "PurrNative.PurrHello"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

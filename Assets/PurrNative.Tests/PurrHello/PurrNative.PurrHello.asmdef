@@ -1,0 +1,6 @@
+{
+    "name": "PurrNative.PurrHello",
+    "references": ["PurrNative"],
+    "allowUnsafeCode": true,
+    "autoReferenced": true
+}

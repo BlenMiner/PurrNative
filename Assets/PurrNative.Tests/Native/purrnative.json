@@ -1,0 +1,11 @@
+{
+    "name": "purrnative_tests",
+    "headers": ["test_native.h"],
+    "exportMacro": "PN_API",
+    "structMacro": "PN_STRUCT",
+    "stripPrefix": "tn_",
+    "namespace": "PurrNative.Tests",
+    "className": "TestNative",
+    "bindingsPath": "../Runtime/TestNative.g.cs",
+    "pluginsPath": "../Plugins"
+}

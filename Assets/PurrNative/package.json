@@ -1,0 +1,19 @@
+{
+  "name": "dev.purrnet.native",
+  "version": "0.1.0",
+  "author": {
+    "name": "PurrNet Team",
+    "url": "https://purrnet.dev/"
+  },
+  "description": "Native C/C++ for Unity without the per-platform build matrix: hot reload in the editor, IL2CPP compiles the sources for players, Zig cross-compiles the few Mono binaries.",
+  "displayName": "PurrNative",
+  "unity": "2022.3",
+  "documentationUrl": "https://purrnet.gitbook.io/",
+  "hideInEditor": false,
+  "keywords": [
+    "purrnet",
+    "native",
+    "c++",
+    "hot reload"
+  ]
+}

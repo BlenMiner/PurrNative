@@ -1,0 +1,18 @@
+{
+    "name": "PurrNative.Editor",
+    "rootNamespace": "PurrNative.Editor",
+    "references": [
+        "PurrNative"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
