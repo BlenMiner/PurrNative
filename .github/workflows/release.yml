@@ -1,49 +1,33 @@
-name: Release CI
+name: Release
 on:
   push:
-    branches: [ dev, release ]
+    branches: [ main ]
   workflow_dispatch:
-env:
-  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+permissions:
+  contents: write      # tag, release commit, GitHub release
+  issues: write        # comments on issues fixed by the release
+  pull-requests: write # comments on PRs included in the release
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [ 18.x ]
     steps:
-      # Step 1: Checkout the code
-      - uses: actions/checkout@v3
-      
-      # Step 2: Setup Node.js
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
-      
-      # Step 3: Install dependencies
+          fetch-depth: 0 # semantic-release reads every commit and tag since the last release
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
       - run: npm ci
-      - run: npm i @iam1337/create-unitypackage
-      - run: npm i semantic-release-replace-plugin -D
-      - run: npm i @semantic-release/git -D
-      - run: npm i @semantic-release/changelog -D
-      
-      # Step 4: Run Semantic Release and capture output
-      - name: Run Semantic Release
-        id: release
-        run: |
-          npx semantic-release > output.log || true
-          if grep -q "Publishing version" output.log; then
-            echo "new-release=true" >> $GITHUB_ENV
-            VERSION=$(grep "Publishing version" output.log | sed -n 's/.*Publishing version \(.*\)$/\1/p')
-            echo "released-version=$VERSION" >> $GITHUB_ENV
-          else
-            echo "new-release=false" >> $GITHUB_ENV
-          fi
-      
-      # Step 5: Print the new release version if available
-      - name: Print New Release Info
-        if: env.new-release == 'true'
-        run: |
-          echo "New release created: version ${{ env.released-version }}"
+
+      - run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
